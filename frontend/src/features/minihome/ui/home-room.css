@@ -1,0 +1,45 @@
+.room-scene {
+  --room-wall: #ffebed;
+  --room-floor: #f2b7c5;
+  --room-wood: #bd7b83;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 2 / 1;
+  min-height: 110px;
+  overflow: hidden;
+  border: 1px solid #ac8a91;
+  border-radius: 6px;
+  background: #fff5ec;
+}
+.room-palette-mint { --room-wall: #e0f4e0; --room-floor: #b9d4aa; --room-wood: #86926f; }
+.room-palette-blue { --room-wall: #e4e7fb; --room-floor: #bec9ef; --room-wood: #8185ae; }
+.room-wall { position: absolute; inset: 0 0 42%; background: repeating-linear-gradient(90deg, transparent 0 17px, #ab777f29 17px 18px), var(--room-wall); }
+.room-wall::after { content: ''; position: absolute; inset: auto 0 0; height: 13%; background: var(--room-wood); border-top: 2px solid #fff8; }
+.room-floor { position: absolute; inset: 0; clip-path: polygon(0 100%, 0 84%, 19% 56%, 81% 56%, 100% 84%, 100% 100%); background-color: var(--room-floor); background-image: repeating-linear-gradient(0deg, transparent 0 16px, #a364743c 16px 17px), repeating-linear-gradient(104deg, transparent 0 31px, #a364743a 31px 32px); }
+.room-window { position: absolute; top: 9%; left: 34%; width: 30%; height: 33%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 5px solid #d7909f; background: #fff0d5; box-shadow: 3px 4px #6c3d4939; }
+.room-window span { background: linear-gradient(#a9def0 0 62%, #c3dfb4 62%); }
+.room-picture { position: absolute; top: 12%; left: 76%; border: 4px solid #e9a778; border-radius: 3px; padding: 1% 3%; background: #fff1c7; color: #b25b77; font-size: clamp(14px, 5cqi, 25px); }
+.room-furniture-grid { position: absolute; inset: 37% 8% 2%; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
+.room-slot { display: grid; place-items: end center; }
+.furniture-object { display: block; width: min(80%, 22cqi); height: min(100%, 21cqi); position: relative; }
+.furniture-object i { position: absolute; display: block; }
+.furniture-sofa i:first-child { inset: 11% 10% 31%; border: 2px solid #a94b6c; background: #f3a4bc; border-radius: 13px 13px 3px 3px; box-shadow: inset 0 0 0 4px #ffdbdf; }
+.furniture-sofa i:nth-child(2) { inset: 56% 1% 5%; background: #d46b92; border: 2px solid #a94b6c; border-radius: 6px; box-shadow: inset 0 5px #ffd2de, 2px 3px #90505846; }
+.furniture-sofa i:last-child { inset: 57% 19% 21%; background: #f5abbe; border-radius: 5px; border: 1px solid #ffdbe4; }
+.furniture-desk i:first-child { inset: 36% 3% 43%; background: #e9b48f; border: 2px solid #a56765; border-radius: 5px; box-shadow: inset 0 -4px #b57a70; }
+.furniture-desk i:nth-child(2) { inset: 51% 14% 5%; border-inline: max(4px, 1cqi) solid #966565; }
+.furniture-desk i:last-child { inset: 6% 32% 58%; border: 3px solid #ae6d84; border-radius: 4px; background: #e5eff6; }
+.furniture-plant i:first-child { inset: 57% 32% 3%; border: 2px solid #914d68; border-radius: 4px 4px 9px 9px; background: #dc87a0; }
+.furniture-plant i:nth-child(2) { inset: 9% 45% 39% 23%; border-radius: 80% 12%; transform: rotate(-24deg); background: #5a916b; }
+.furniture-plant i:last-child { inset: 0 24% 39% 47%; border-radius: 80% 12%; transform: rotate(17deg); background: #789b4d; }
+.furniture-lamp i:first-child { inset: 0 28% 51%; clip-path: polygon(23% 0, 77% 0, 100% 100%, 0 100%); background: #ffefb0; border-bottom: 3px solid #c49269; }
+.furniture-lamp i:nth-child(2) { inset: 48% 48% 14%; background: #a37370; }
+.furniture-lamp i:last-child { inset: 87% 30% 4%; background: #a37370; border-radius: 50%; }
+.furniture-rug i:first-child { inset: 54% 0 1%; border: 3px solid #fff1e8; border-radius: 50%; background: #b593c1; box-shadow: inset 0 0 0 3px #dbbbdf, 1px 2px #9d698a66; }
+.room-editor-controls { display: grid; gap: 8px; margin-top: 8px; }
+.room-editor-controls label { display: grid; gap: 3px; color: var(--home-accent); font-size: 12px; }
+.room-editor-controls select { min-height: 33px; min-width: 0; padding: 4px; border: 1px solid var(--home-stitch); border-radius: 5px; color: var(--ink); background: #fffdf9; }
+.room-slot-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }

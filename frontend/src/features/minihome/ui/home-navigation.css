@@ -1,0 +1,168 @@
+.home-header,
+.home-section-nav a {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.home-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: clamp(12px, 1.8vw, 24px);
+  padding: 8px clamp(10px, 1.6vw, 22px);
+  border-radius: 17px;
+}
+
+.home-header-brand,
+.home-header-nav,
+.home-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.home-header-brand {
+  gap: 5px;
+  color: var(--ink);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  text-decoration: none;
+}
+
+.home-header-nav,
+.home-header-actions {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.home-header :is(a, button, summary):not(.home-header-brand) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home-header :is(a, button, summary):not(.home-header-brand):is(:hover, [aria-current], details[open] > summary),
+.home-section-nav a:is(:hover, [aria-current]) {
+  background: color-mix(in srgb, var(--home-accent) 13%, var(--paper));
+  color: var(--home-accent);
+}
+
+.home-header :is(a, button, summary):focus-visible,
+.home-section-nav a:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+}
+
+.home-header-status {
+  padding-inline: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.home-header-shop { position: relative; }
+.home-header-shop summary::-webkit-details-marker { display: none; }
+.home-header-shop ul {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: calc(100% + 3px);
+  min-width: 112px;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--home-stitch);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 6px 16px #10101c22;
+}
+.home-header .home-header-shop li a { display: flex; }
+
+.home-chat-new-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 4px;
+  border-radius: 50%;
+  background: var(--home-notification, #d64927);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.home-header-chat .home-chat-new-dot {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 3px;
+}
+.home-skin-neon-night { --home-notification: #ff86bd; }
+
+.home-layout-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(69px, 7.4vw, 108px);
+  gap: clamp(8px, 1.25vw, 18px);
+  align-items: start;
+}
+.home-layout-columns > * { min-width: 0; }
+.home-legacy-page .minihome-layout {
+  grid-template-columns: minmax(120px, .32fr) minmax(0, 1fr);
+  grid-template-areas: "profile content" "rail content";
+}
+.home-section-nav {
+  position: sticky;
+  top: 9px;
+  display: grid;
+  gap: 6px;
+}
+.home-section-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 54px;
+  padding: 4px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.home-section-nav a[aria-current] { border-color: var(--home-accent); }
+.home-skin-cozy-default .home-section-nav a[aria-current] { background: #ad421a; border-color: #ad421a; color: #fff; }
+.home-skin-neon-night .home-header,
+.home-skin-neon-night .home-section-nav a { box-shadow: 0 0 12px #a68dec20; }
+.home-skin-illustrated-diary .home-section-nav a {
+  border-radius: 5px 16px 16px 5px;
+  background: var(--diary-paper);
+}
+.home-skin-illustrated-diary .home-section-nav a:is(:hover,[aria-current]) { background: var(--diary-yellow); }
+
+@media (max-width: 840px) {
+  .home-header-nav { order: 1; width: 100%; }
+  .home-legacy-page .minihome-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "profile" "content" "rail";
+  }
+}
+
+@media (max-width: 540px) {
+  .home-layout-columns { grid-template-columns: minmax(0, 1fr) 65px; }
+  .home-header :is(a, button, summary):not(.home-header-brand) { padding-inline: 5px; }
+  .home-section-nav a { min-height: 46px; font-size: 11px; }
+  .home-header-shop:last-child ul { inset-inline: auto 0; }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff9ef" />
+    <script>
+      {
+        const miniHome = location.pathname.startsWith('/minihome/');
+        const standalone = miniHome && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
+        const appLink = (rel, href) => {
+          const link = document.createElement('link');
+          link.rel = rel;
+          link.href = href;
+          document.head.append(link);
+        };
+        if (miniHome) {
+          appLink('manifest', '/minihome.webmanifest');
+          appLink('apple-touch-icon', '/brand/minihome-192.png');
+        }
+        let preference;
+        try { preference = localStorage.getItem('mapledew.site-theme'); } catch {}
+        const dark = !standalone && preference === 'dark';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#15182b' : standalone ? '#fffaf2' : '#fff9ef';
+      }
+    </script>
+    <style>
+      html[data-theme="dark"] { background-color: #15182b; }
+    </style>
+    <meta name="description" content="일상과 사진을 기록하고 친구의 작은 공간에 놀러 가는 미니홈피." />
+    <title>MapleDew · 오늘을 담는 작은 집</title>
+    <link rel="icon" href="/brand/mapledew-leaf.png" type="image/png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

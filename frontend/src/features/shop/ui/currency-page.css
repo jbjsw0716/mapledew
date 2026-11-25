@@ -1,0 +1,106 @@
+.currency-page { max-width: 1010px; padding-block: clamp(22px, 4vw, 46px) 60px; }
+.currency-balance { display: inline-flex; gap: 5px 10px; flex-wrap: wrap; margin-top: 12px; padding: 7px 12px; font-size: 13px; }
+.currency-banner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.currency-banner-actions .currency-balance { margin-top: 0; }
+.currency-banner-actions .button { min-height: 36px; padding: 5px 10px; }
+.currency-guide svg { color: var(--orange); }
+.currency-history-button { margin-top: 10px; }
+.purchase-receipt { padding: 12px; border: 1px solid var(--teal); border-radius: 10px; color: var(--teal); background: var(--surface-soft); }
+.purchase-receipt p { margin: 5px 0; }
+.purchase-receipt button { margin-top: 4px; }
+.currency-exchange-feedback { margin: 16px 0 0; color: var(--teal); font-size: 14px; font-weight: 750; }
+.decor-catalog .page-filter-layout { margin-top: 12px; }
+.currency-navigation { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.currency-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  min-width: 60px;
+  justify-content: center;
+  padding-inline: 12px;
+  border: 1px solid var(--card-edge);
+  border-radius: 22px;
+  background: var(--surface);
+  font-weight: 800;
+}
+.currency-navigation a:is(:hover,[aria-current]) { color: var(--orange); background: var(--accent-surface); }
+.currency-details { margin-block: 10px 18px; }
+#dew-earning, #maple-exchange, #shop-catalog { scroll-margin-top: 112px; }
+.currency-card { padding: clamp(14px, 3vw, 23px); border: 1px solid var(--line); border-radius: 12px; }
+.currency-card h2 { margin-bottom: 9px; color: var(--teal); font-size: 21px; letter-spacing: -.03em; }
+.currency-list { margin: 0; padding: 0; list-style: none; }
+.currency-list > * { padding-block: 8px; border-bottom: 1px solid var(--line); }
+.currency-list dt, .currency-list li { font-weight: 750; }
+.currency-list dt strong { margin-inline-start: 4px; color: var(--orange); }
+.currency-list dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.currency-note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.currency-card > .button, .currency-card > .section-shortcut { margin-top: 10px; }
+.currency-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.currency-actions button { min-height: 36px; padding: 5px 10px; font-size: 13px; }
+.currency-page button:disabled { opacity: .52; cursor: default; }
+.currency-exchange-rate { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-weight: 800; }
+.currency-exchange { display: grid; justify-items: start; gap: 10px; margin-top: 12px; }
+.currency-exchange label, .currency-dialog-field { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 14px; font-weight: 750; }
+.currency-exchange input, .currency-dialog-field select {
+  min-height: 36px;
+  padding: 4px 7px;
+  border: 1px solid var(--control-line);
+  border-radius: 7px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+.currency-exchange input { width: 7em; }
+.currency-history-view { display: grid; gap: 16px; }
+.currency-history-back.button { justify-self: start; min-height: 34px; padding: 5px 12px; font-size: 13px; }
+.currency-history h3 { margin: 0 0 10px; }
+.currency-history .board-note { margin: 0; }
+.currency-history ul { margin: 0; padding: 0; list-style: none; }
+.currency-history li { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-block: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+.currency-history time { margin-inline-start: 5px; color: var(--muted); font-size: 12px; }
+.decor-catalog { margin-top: 28px; }
+.decor-catalog-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 15px; border-bottom: 1px solid var(--line); }
+.decor-catalog-heading h2 { margin: 0; font-size: clamp(21px, 3vw, 30px); letter-spacing: -.04em; }
+.decor-tabs, .decor-filters { display: flex; flex-wrap: wrap; gap: 4px 7px; }
+.decor-tabs button, .decor-filters button { cursor: pointer; min-height: 44px; padding: 7px 11px; border: 1px solid transparent; color: var(--ink); background: transparent; font-size: 14px; font-weight: 750; }
+.decor-tabs button[aria-pressed="true"] { color: var(--orange); box-shadow: inset 0 -2px var(--orange); }
+.decor-tabs button:hover, .decor-filters button:hover { color: var(--orange); }
+.decor-count { color: var(--muted); font-size: 13px; margin: 12px 0 8px; }
+.decor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 16px); list-style: none; padding: 0; margin: 0; }
+.decor-grid li { display: flex; min-width: 0; }
+.decor-card { display: flex; flex-direction: column; width: 100%; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-align: start; cursor: pointer; }
+.decor-card:hover { border-color: var(--orange); box-shadow: var(--card-shadow); }
+.decor-picture { position: relative; width: 100%; aspect-ratio: 1.21; background: var(--surface-soft); }
+.decor-picture img { display: block; width: 100%; height: 100%; object-fit: cover; border-bottom: 1px solid var(--line); }
+.decor-label { display: inline-flex; align-items: center; max-width: 100%; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-raised); color: var(--ink); font-size: 11px; font-weight: 800; }
+.decor-picture .decor-label { position: absolute; inset-block-start: 7px; inset-inline-start: 7px; }
+.decor-picture .decor-ownership { inset-inline-start: auto; inset-inline-end: 7px; inset-block: auto 7px; }
+.decor-premium { color: var(--orange); }
+.decor-ownership { color: var(--teal); }
+.decor-card-copy { display: grid; gap: 3px; width: 100%; padding: clamp(8px, 1.35vw, 14px); overflow-wrap: anywhere; }
+.decor-card-copy :is(small, time, .decor-rental-price) { color: var(--muted); font-size: 12px; }
+.decor-card-copy strong { font-size: clamp(14px, 1.5vw, 19px); line-height: 1.33; }
+.decor-card-price { display: flex; align-items: center; justify-content: space-between; gap: 4px; color: var(--orange); font-size: 14px; font-weight: 850; }
+.decor-empty { border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: var(--surface); color: var(--muted); }
+.dialog.decor-dialog { width: min(740px, calc(100% - 24px)); max-height: calc(100dvh - 24px); }
+.decor-detail { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 17px; align-items: start; }
+.decor-detail > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-soft); }
+.decor-detail-copy { display: grid; justify-items: start; align-content: start; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.decor-detail-copy h3 { margin: 0 0 4px; font-size: 15px; }
+.decor-detail-category { color: var(--muted); font-size: 13px; }
+.decor-detail-copy .currency-note { margin: 0; }
+.decor-other-shop { min-height: 36px; }
+.decor-totals { display: grid; gap: 5px; width: 100%; border-block: 1px solid var(--line); margin: 0; padding-block: 8px; }
+.decor-totals > div { display: flex; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+.decor-totals dd { margin: 0; font-weight: 800; }
+@media (max-width: 760px) {
+  .decor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .currency-page { padding-bottom: 112px; }
+}
+@media (max-width: 510px) {
+  .decor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decor-detail { grid-template-columns: minmax(0, 1fr); }
+  .decor-detail > img { width: min(100%, 210px); justify-self: center; }
+}

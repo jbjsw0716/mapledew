@@ -1,0 +1,24 @@
+.plaza-page { --plaza-ink: #354776; padding-block: clamp(22px, 4vw, 45px) 64px; max-width: 1010px; }
+.plaza-events { --plaza-ink: #663c83; }
+.plaza-heading nav { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.plaza-heading nav a { padding: 5px 11px; border: 1px solid; font-size: 13px; font-weight: 750; }
+.plaza-caption { margin-block: 15px; color: var(--muted); font-size: 13px; }
+.plaza-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.plaza-filters button { border: 1px solid var(--line); border-radius: 5px; background: #fffdf8; color: var(--ink); min-height: 38px; padding: 4px 12px; font-size: 13px; font-weight: 750; cursor: pointer; }
+.plaza-filters button[aria-pressed="true"] { background: var(--plaza-ink); border-color: var(--plaza-ink); color: white; }
+.plaza-filters span { margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
+.plaza-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 14px 0 0; padding: 0; list-style: none; }
+.plaza-card { display: grid; gap: 6px; width: 100%; height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: #fffdf8; color: var(--ink); text-align: left; cursor: pointer; }
+.plaza-card:hover { border-color: var(--plaza-ink); }
+.plaza-card strong { font-size: 18px; letter-spacing: -.04em; }
+.plaza-card > span { font-size: 13px; }
+.plaza-card-top, .plaza-reward { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.plaza-period { color: var(--muted); font-variant-numeric: tabular-nums; }
+.plaza-status { border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: 800; }
+.plaza-status-active { color: #214f3d; background: #d8eadc; }
+.plaza-status-upcoming { color: #6a4420; background: #ffebcc; }
+.plaza-status-ended { color: #54504d; background: #eee9e4; }
+.plaza-reward { align-self: end; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--plaza-ink); font-weight: 750; }
+@media (max-width: 640px) {
+  .plaza-cards { grid-template-columns: minmax(0, 1fr); padding-inline-end: 52px; }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+.npm-cache/
+*.local
+*.log
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks

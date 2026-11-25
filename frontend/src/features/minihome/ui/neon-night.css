@@ -1,0 +1,132 @@
+/* 네온 스킨은 공식 사이트의 색상 설정과 별개다. */
+#main-content:has(.minihome-page .home-skin-neon-night) {
+  background: radial-gradient(ellipse at 48% 34%, #262643, #111526 70%);
+}
+.minihome-page:has(.home-skin-neon-night) { --width: 1460px; color: #f8edf8; }
+
+.minihome-page .minihome-shell.home-skin-neon-night {
+  --ink: #f8edf8;
+  --muted: #d3c9e0;
+  --paper: #26273f;
+  --line: #5b5374;
+  --orange: #ffd1eb;
+  --teal: #bde9fb;
+  --home-accent: #ffc1e5;
+  --home-stitch: #6a6287;
+  --neon-panel: #272941;
+  --neon-surface: #30314e;
+  --neon-highlight: #514060;
+  --neon-action-ink: #32213c;
+  --neon-shadow: 0 13px 30px #080b1e5c;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  color-scheme: dark;
+  box-shadow: none;
+}
+.neon-grid {
+  display: grid;
+  grid-template-columns: minmax(158px, .26fr) minmax(0, 1fr) minmax(155px, .29fr);
+  grid-template-areas: "profile main rail";
+  gap: clamp(11px, 1.35vw, 21px);
+  align-items: start;
+}
+.neon-main { grid-area: main; }
+.neon-rail { grid-area: rail; }
+.neon-profile { grid-area: profile; }
+.neon-main, .neon-rail, .neon-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+.neon-dashboard { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr); gap: 11px; }
+.neon-stack { align-content: start; }
+.neon-room { grid-column: 1 / -1; }
+.neon-room summary { cursor: pointer; font-size: 14px; font-weight: 750; }
+.neon-room[open] summary { margin-bottom: 9px; }
+.neon-panel {
+  min-width: 0;
+  padding: clamp(10px, 1.15vw, 17px);
+  border: 1px solid var(--home-stitch);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #353351, var(--neon-panel) 66%);
+  box-shadow: var(--neon-shadow);
+}
+.neon-grid :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid #bde9fb; outline-offset: 3px; }
+.neon-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; margin-bottom: 11px; }
+.neon-heading h1 { display: flex; align-items: center; flex: 1 1 auto; gap: 7px; font-size: clamp(21px, 2.45vw, 33px); letter-spacing: -.05em; }
+.neon-heading h1 svg { color: #ffc1e5; }
+.neon-heading p { margin-left: auto; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.neon-heading p span { margin-inline: 5px; }
+.neon-heading p strong { color: var(--home-accent); font-size: 15px; font-variant-numeric: tabular-nums; }
+.neon-heading .button { min-height: 33px; padding: 3px 8px; font-size: 12px; }
+.neon-city {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  min-height: clamp(154px, 17vw, 235px);
+  border: 1px solid #8878ac;
+  border-radius: 12px;
+  background: linear-gradient(90deg, transparent 30%, #171831de 100%), url('/media/neon-night-skyline.webp') center / cover #252b51;
+}
+.neon-city p { width: min(43%, 260px); padding: 13px 15px; color: #fff4ff; font-size: clamp(12px,1.15vw,16px); text-shadow: 0 2px 5px #120d27; }
+.neon-city p span { display: block; margin-bottom: 6px; color: #ffd4f0; font-size: 13px; font-style: italic; }
+.neon-profile .minihome-profile, .neon-rail .home-side-rail { grid-area: auto; }
+.neon-profile .preview-profile { display: block; padding: 0; background: transparent; border: 0; }
+.neon-profile .profile-avatar { margin: 10px 0; border: 1px solid #ae8cc2; border-radius: 12px; box-shadow: 0 0 13px #d480cf3b; }
+.neon-profile .preview-profile strong { color: var(--ink); font-size: 21px; }
+.neon-profile .preview-profile p { color: var(--muted); }
+.neon-profile .home-sidebar-card { background: transparent; padding: 0; border: 0; }
+.neon-profile-link { display: flex; align-items: center; gap: 8px; padding: 6px 8px; min-height: 38px; border-radius: 7px; font-size: 13px; font-weight: 700; }
+.neon-profile-link { margin-block: 8px 12px; padding-inline: 7px; justify-content: center; background: var(--neon-surface); border: 1px solid var(--home-stitch); }
+.neon-rail .home-side-rail { grid-template-columns: minmax(0, 1fr); }
+.neon-rail .jukebox-compact { grid-area: auto; }
+.neon-activity h2 { margin-bottom: 7px; font-size: 16px; }
+.neon-activity dl { margin: 0; }
+.neon-activity dl div { display: flex; justify-content: space-between; gap: 7px; }
+.neon-activity :is(dl,p) { color: var(--muted); font-size: 13px; }
+.neon-activity dd { margin: 0; color: var(--teal); font-weight: 750; }
+.neon-more { display: flex; justify-content: end; align-items: center; min-height: 32px; color: var(--teal); font-size: 12px; }
+
+.home-skin-neon-night :is(.preview-section-title,.home-mood-strip,.preview-mood,.home-rail-card a) { color: var(--home-accent); border-color: var(--line); }
+.home-skin-neon-night :is(.dialog,.dialog-heading,.home-entry,.wave-card,.home-game,.home-inbox aside,.home-album-grid figure,.home-profile-summary .preview-profile,.home-rail-card,.jukebox-player,.jukebox-compact .player-heading,.home-messages li p) {
+  background: var(--neon-surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.home-skin-neon-night .profile-avatar { object-position: center 40%; }
+.home-skin-neon-night .preview-profile p, .home-skin-neon-night .preview-note { color: var(--muted); }
+.home-skin-neon-night .guestbook-entries .home-guest { background: transparent; }
+.home-skin-neon-night .guestbook-entries .home-guest img { width: 38px; height: 38px; }
+.home-skin-neon-night .neon-dashboard .home-album-grid { gap: 7px; }
+.home-skin-neon-night .neon-dashboard .home-album-grid img { aspect-ratio: 16 / 10; }
+.home-skin-neon-night .neon-dashboard .home-entry-list { gap: 5px; }
+.home-skin-neon-night :is(.home-sidebar-edit textarea,.guestbook-form textarea,.home-inline-form :is(input,select),.home-conversation form input,.home-game form input,.room-editor-controls select) {
+  color: var(--ink);
+  border-color: var(--home-stitch);
+  background: #1b1d32;
+}
+.home-skin-neon-night :is(.home-pagination button,.wave-controls button,.home-inline-form button,.home-game button,.home-conversation form button,.home-track-list button,.home-folder-list button,.home-inline-links a,.home-skin-options :is(button, a),.home-room-options button,.compact-audio-controls button) {
+  color: var(--ink);
+  border-color: var(--home-stitch);
+  background: var(--neon-surface);
+}
+.home-skin-neon-night :is(.home-pagination [aria-current],.home-inline-form button[type="submit"],.home-game button[type="submit"],.home-conversation form button,.home-rail-service,.button-dark) {
+  color: var(--neon-action-ink);
+  background: var(--home-accent);
+}
+.home-skin-neon-night :is(.home-inbox [aria-pressed="true"],.home-messages .own-message p,.home-track-list [aria-pressed="true"],.home-room-options [aria-pressed="true"],.wave-card:hover) {
+  color: var(--ink);
+  background: var(--neon-highlight);
+}
+.home-skin-neon-night .button-outline { background: transparent; border-color: var(--home-stitch); }
+.home-skin-neon-night :is(.button-outline,.button-text,.icon-button):hover { color: var(--ink); background: var(--neon-highlight); }
+.home-skin-neon-night :is(.home-storage-error,.home-profile-summary strong) { color: var(--home-accent); }
+@media (max-width: 1050px) {
+  .neon-grid { grid-template-columns: minmax(143px,.3fr) minmax(0,1fr); grid-template-areas: "profile main" "rail rail"; }
+  .neon-rail { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; }
+}
+@media (max-width: 650px) {
+  .neon-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: "profile" "main" "rail"; }
+  .neon-rail, .neon-dashboard { grid-template-columns: minmax(0,1fr); }
+  .neon-profile .minihome-profile .preview-profile { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 2px 9px; }
+  .neon-profile .preview-profile .profile-avatar { margin: 0; }
+  .neon-city p { width: 55%; }
+}

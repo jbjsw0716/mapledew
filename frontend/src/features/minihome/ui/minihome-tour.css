@@ -1,0 +1,88 @@
+.dialog.minihome-tour-dialog { width: min(1280px, calc(100% - 32px)); }
+.minihome-tour-dialog .dialog-heading { position: sticky; top: 0; z-index: 4; }
+.minihome-tour-dialog .dialog-body { padding: clamp(10px, 2vw, 23px); }
+.tour-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
+.tour-toolbar .sample-label { margin-inline-end: auto; }
+.tour-toolbar .button { min-height: 36px; padding-inline: 11px; font-size: 13px; }
+.minihome-view-tour .minihome-layout-guided {
+  grid-template-columns: minmax(110px, .27fr) minmax(0, 1fr) auto minmax(185px, 220px);
+  grid-template-areas: "profile content tabs rail";
+}
+.minihome-view-tour .minihome-tabs:has(> .driver-active-element) { overflow: visible !important; }
+.minihome-layout-guided .minihome-tabs button:disabled { cursor: default; }
+.minihome-guided::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: #181524b0;
+}
+.minihome-guided .minihome-tabs [aria-current] { position: relative; z-index: 2; outline: 2px solid #fffaf4; outline-offset: 1px; }
+.driver-active .minihome-tour-dialog[open], .driver-active .minihome-tour-dialog[open] * { pointer-events: auto; }
+
+/* 안내 팝오버를 본문과 겹치지 않는 영역에 고정한다. */
+.tour-guide {
+  --step-center: calc(var(--step-index) * 49px + 22px);
+  --guide-offset: clamp(0px, calc(var(--step-center) - 25px), 301px);
+  grid-area: rail;
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  margin-block-start: var(--guide-offset);
+}
+.tour-guide:not(:empty)::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inline-size: 10px;
+  block-size: 10px;
+  inset-inline-start: -5px;
+  inset-block-start: calc(var(--step-center) - var(--guide-offset) - 5px);
+  transform: rotate(45deg);
+  border-left: 1px solid var(--home-stitch);
+  border-bottom: 1px solid var(--home-stitch);
+  background: #fffaf0;
+}
+.tour-guide .driver-popover {
+  display: block;
+  position: static !important;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 128px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--home-stitch);
+  border-radius: 8px;
+  background: #fffaf0;
+  box-shadow: 0 4px 13px #273f3133;
+  color: var(--home-accent);
+}
+.tour-guide .driver-popover * { font-family: inherit; }
+.tour-guide .driver-popover-title { font-size: 16px; }
+.tour-guide .driver-popover-description { color: var(--ink); font-size: 13px; }
+.tour-guide .driver-popover-arrow { display: none; }
+.tour-guide .driver-popover-footer { flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tour-guide .driver-popover-footer button { min-height: 36px; padding-inline: 8px; border: 1px solid var(--home-accent); border-radius: 5px; color: var(--home-accent); font-size: 13px; font-weight: 750; text-shadow: none; }
+.tour-guide .driver-popover-footer .driver-popover-next-btn { background: var(--home-accent); color: white; }
+.tour-guide .driver-popover-footer button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+@media (max-width: 950px) {
+  .minihome-view-tour .minihome-layout-guided {
+    grid-template-columns: minmax(105px, 1fr) minmax(0, 3.25fr);
+    grid-template-areas: "tabs tabs" "guide guide" "profile content" "rail content";
+  }
+  .minihome-layout-guided .minihome-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .minihome-layout-guided .minihome-tabs > * { justify-content: center; border-radius: 6px; padding-inline: 2px; }
+  .tour-guide { grid-area: guide; margin-block-start: 2px; }
+  .tour-guide:not(:empty)::before { display: none; }
+  .tour-guide .driver-popover { min-height: 0; }
+}
+
+@media (max-width: 710px) {
+  .minihome-view-tour .minihome-layout-guided {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tabs" "guide" "content" "profile" "rail";
+  }
+}

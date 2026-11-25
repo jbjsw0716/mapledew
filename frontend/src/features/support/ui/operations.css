@@ -1,0 +1,121 @@
+.operations-toolbar,
+.operations-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.operations-toolbar h2 {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.operations-bulk,
+.operations-history {
+  margin-top: 1rem;
+}
+
+.operations-bulk {
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.operations-bulk select {
+  max-width: 100%;
+  min-height: 36px;
+  padding-inline: .6rem;
+  border: 1px solid var(--control-line);
+  border-radius: .5rem;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.operations-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.operations-records > li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: .55rem;
+}
+
+.operations-records > li:not(:has(img)) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.operations-records strong,
+.operations-preview {
+  overflow-wrap: anywhere;
+}
+
+.operations-preview {
+  white-space: pre-wrap;
+}
+
+.operations-art {
+  border-radius: .5rem;
+  object-fit: cover;
+}
+
+.operations-form,
+.operations-fields {
+  display: grid;
+  gap: .75rem;
+}
+
+.operations-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.operations-fields > label,
+.operations-form > label {
+  min-width: 0;
+}
+
+.operations-form :is(input, select, textarea) {
+  width: 100%;
+}
+
+.operations-rentals {
+  min-width: 0;
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+.operations-actions {
+  justify-content: flex-end;
+  margin-top: .75rem;
+}
+
+.operations-inline {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: .65rem;
+}
+
+.operations-board-edit {
+  margin-top: .75rem;
+}
+
+@media (max-width: 560px) {
+  .operations-records > li {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .operations-records > li:not(:has(img)) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .operations-records .admin-record-actions {
+    grid-column: 2 / -1;
+    justify-self: end;
+    flex-wrap: wrap;
+  }
+}

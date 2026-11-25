@@ -1,0 +1,12 @@
+.catalog-cover { object-fit: cover; border: 1px solid #52657a2e; border-radius: 6px; width: 46px; height: 46px; }
+.catalog-track-info { min-width: 0; }
+.catalog-track-info strong { display: block; line-height: 1.35; font-size: 15px; }
+.catalog-track-info p { margin-top: 3px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.track-sample.button { min-height: 36px; gap: 4px; padding: 4px 8px; color: var(--teal); border-color: var(--line); font-size: 12px; white-space: nowrap; }
+.track-sample svg { flex: none; }
+.track-chart-list .compact-row { display: grid; grid-template-columns: 3ch auto minmax(0, 1fr) auto; min-height: 62px; }
+.preview-error { margin-top: 8px; color: #852a17; font-size: 13px; }
+@media (max-width: 420px) {
+  .catalog-cover { width: 36px; height: 36px; }
+  .track-chart-list .compact-row { gap: 6px; }
+}
